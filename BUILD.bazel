@@ -1,0 +1,18 @@
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//:xlsx-cli/package_json.bzl", xlsx_cli_bin = "bin")
+load("@tar.bzl", "tar")
+
+npm_link_all_packages(
+  name = "node_modules",
+)
+
+xlsx_cli_bin.xlsx_cli_binary(
+  name = "xlsx_cli",
+)
+
+tar(
+  name = "xlsx_cli_archive",
+  srcs = [
+    ":xlsx_cli",
+  ],
+)
